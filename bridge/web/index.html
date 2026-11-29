@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#1d2430">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pi">
+  <title>Pi</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- トークン入力（初回だけ。端末内に保存する） -->
+  <section id="login" class="screen" hidden>
+    <form id="login-form" class="card">
+      <h1>Pi に接続</h1>
+      <p class="muted">ブリッジの共有トークンを入力してください。この端末に保存されます。</p>
+      <input id="token" type="password" autocomplete="current-password" placeholder="トークン" required>
+      <button type="submit" class="primary">接続</button>
+      <p id="login-error" class="error" hidden></p>
+    </form>
+  </section>
+
+  <section id="app" class="screen" hidden>
+    <header class="bar">
+      <span id="conn" class="dot" title="接続状態"></span>
+      <button id="session-btn" class="session-btn" aria-label="セッション一覧を開く">
+        <span id="session-name" class="session-name">セッションなし</span>
+        <span id="busy" class="busy" hidden></span>
+      </button>
+      <button id="review-btn" class="review-btn" aria-label="記憶の承認">承認</button>
+      <button id="help-btn" class="icon" aria-label="使い方">?</button>
+      <button id="menu-btn" class="icon" aria-label="メニュー">⋯</button>
+    </header>
+    <div id="status" class="status" hidden></div>
+    <div id="widgets" class="widgets"></div>
+    <main id="chat" class="chat" aria-live="polite">
+      <div id="empty" class="empty">
+        <p>セッションが開かれていません。</p>
+        <button id="start-btn" class="primary">新しいセッションを始める</button>
+        <button id="list-btn">セッション一覧から開く</button>
+      </div>
+    </main>
+    <form id="composer" class="composer">
+      <textarea id="input" rows="1" placeholder="メッセージ" enterkeyhint="send"></textarea>
+      <button id="send" type="submit" class="primary send" aria-label="送信">送信</button>
+    </form>
+  </section>
+
+  <!-- メニュー -->
+  <dialog id="menu" class="sheet">
+    <form method="dialog">
+      <button value="new">新しいセッション</button>
+      <button value="list">セッション一覧</button>
+      <button value="review">記憶の承認</button>
+      <button value="rename">このセッションの名前を変える</button>
+      <button value="end" class="danger">このセッションを閉じる</button>
+      <button value="stats">状態を見る</button>
+      <button value="help">使い方</button>
+      <button value="logout">トークンを消す</button>
+      <button value="close" class="muted">閉じる</button>
+    </form>
+  </dialog>
+
+  <!-- セッション一覧 -->
+  <dialog id="sessions" class="sheet">
+    <div class="sheet-head">
+      <h2>セッション</h2>
+      <span id="model" class="muted small" title="モデル"></span>
+    </div>
+    <ul id="session-list" class="session-list"></ul>
+    <p id="session-max" class="muted small"></p>
+    <div class="row">
+      <button id="sessions-close" type="button">閉じる</button>
+      <button id="sessions-new" type="button" class="primary">新しいセッション</button>
+    </div>
+  </dialog>
+
+  <!-- 使い方（説明書。handover-pi-frontend-sessions-manual.md の本文） -->
+  <dialog id="help" class="full">
+    <div class="help-head">
+      <button id="help-close" type="button" class="icon" aria-label="閉じる">×</button>
+    </div>
+    <article class="help">
+      <h1>Pi の使い方</h1>
+
+      <h2>この画面について</h2>
+      <p>自宅の Ubuntu で動いているエージェント「Pi」に、スマホからつなぐための画面です。Pi の記憶は自宅のマシンに保存されていて、この画面との会話もその記憶を使います。</p>
+
+      <h2>セッションとは</h2>
+      <p>セッションは「会話の区切り」です。話題ごとに1つのセッションを使います。</p>
+      <ul>
+        <li>新しい話題を始めるときは、新しいセッションを作る</li>
+        <li>同じ話題の続きは、既存のセッションを開く</li>
+        <li>終わった話題のセッションは閉じてよい（記憶は消えません）</li>
+      </ul>
+
+      <h2>セッションと記憶の関係</h2>
+      <p>記憶はすべてのセッションで共通です。あるセッションで「覚えておいて」と言ったことは、別のセッションでも検索で引けます。</p>
+      <p>逆に、会話の途中の文脈（言い回しや試行錯誤の過程）は、セッションをまたいで引き継がれません。大事なことは、会話の中で「覚えておいて」と言って記憶に入れるのが、セッション同士の橋渡しになります。</p>
+      <p>同じ話題を複数のセッションで同時に進めるのは避けてください。記憶への書き込みがぶつかることがあります。順番に使う分には問題ありません。</p>
+
+      <h2>記憶の使い方</h2>
+      <ul>
+        <li>覚えさせる：「覚えておいて」と言う</li>
+        <li>思い出す：自動では検索しないので、「記憶を検索して」と言うと確実です</li>
+        <li>忘れさせる：「○○は忘れて」と言う</li>
+        <li>夜の間に作られた整理案（REVIEW）は、「記憶の承認」から確認できます。案ごとに承認・却下を指定し、最後に「反映する」を押すと、承認したものだけが長期の記憶に入ります</li>
+      </ul>
+
+      <h2>モデルについて</h2>
+      <p>既定のモデルは Flash-Next です。普段の会話や記憶の操作はこれで十分です。</p>
+
+      <h2>注意</h2>
+      <ul>
+        <li>この画面は自宅ネットワーク（tailnet）の内側からだけ使えます</li>
+        <li>ご自身のこと（予定・好み・家族のことなど）は自由に覚えさせて構いません</li>
+        <li>パスワードや API キーなどの認証情報は入力しないでください（記憶には保存されませんが、会話の記録には残ります）</li>
+        <li>他人の個人情報は入力しないでください</li>
+      </ul>
+    </article>
+  </dialog>
+
+  <!-- 記憶の承認（REVIEW.md の印付け。反映は /memory review の確認ダイアログで行う） -->
+  <dialog id="review" class="full">
+    <div class="help-head review-head">
+      <h1>記憶の承認</h1>
+      <button id="review-close" type="button" class="icon" aria-label="閉じる">×</button>
+    </div>
+    <div class="review">
+      <p class="muted small">案ごとに承認・却下・未定を選んでください（選ぶとすぐ REVIEW.md に記録されます）。本文の書き換えは端末の Pi で行います。最後に「反映へ進む」を押すと確認が出て、「反映する」で承認したものだけが長期の記憶に入ります。</p>
+      <p id="review-empty" class="muted" hidden>未処理の案はありません。</p>
+      <ol id="review-list" class="review-list"></ol>
+    </div>
+    <div class="review-foot">
+      <span id="review-count" class="muted small"></span>
+      <button id="review-apply" type="button" class="primary">反映へ進む</button>
+    </div>
+  </dialog>
+
+  <!-- 拡張の確認・選択・入力（RPC の extension_ui_request） -->
+  <dialog id="ask" class="sheet">
+    <form id="ask-form" method="dialog">
+      <h2 id="ask-title"></h2>
+      <p id="ask-message" class="pre"></p>
+      <div id="ask-body"></div>
+      <div class="row" id="ask-actions"></div>
+    </form>
+  </dialog>
+
+  <div id="toasts" class="toasts" aria-live="assertive"></div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# pi-memory の夜間蒸留（§7.2）。PI_MEMORY_DIR などは ~/.config/pi-memory/env に書く。
+[Unit]
+Description=pi-memory 夜間蒸留（REVIEW.md に反映案を出す）
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/pi-memory/env
+Environment=PATH=%h/.local/share/pi-node/current/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/.local/share/pi-node/current/bin/node --no-warnings %h/pi-memory/bin/distill.ts
+TimeoutStartSec=30min

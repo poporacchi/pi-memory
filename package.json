@@ -1,0 +1,24 @@
+{
+  "name": "pi-memory",
+  "version": "0.3.0",
+  "description": "Pi の長期記憶拡張（Phase 3：Markdown 正本 + SQLite FTS5 索引 + 来歴台帳 + 夜間蒸留・3要素スコア・埋め込み）",
+  "type": "module",
+  "private": true,
+  "keywords": ["pi-package"],
+  "pi": {
+    "extensions": ["./src/extension.ts"]
+  },
+  "piMemory": {
+    "testedWith": {
+      "pi": "@earendil-works/pi-coding-agent@1.7.0",
+      "node": "22.23.5",
+      "sqlite": "3.54.1"
+    }
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "test": "node --test --no-warnings 'test/**/*.test.ts' 'bridge/test/**/*.test.ts'"
+  }
+}

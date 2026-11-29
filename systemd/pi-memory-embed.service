@@ -1,0 +1,13 @@
+# pi-memory の埋め込みサーバー（bge-m3、CPU、127.0.0.1:18090 だけで待ち受ける）。
+# モデルファイルの場所は ~/.config/pi-memory/env の PI_MEMORY_EMBED_MODEL_FILE で指定する。
+[Unit]
+Description=pi-memory 埋め込みサーバー（llama-server + bge-m3）
+
+[Service]
+EnvironmentFile=%h/.config/pi-memory/env
+ExecStart=/usr/bin/llama-server -m ${PI_MEMORY_EMBED_MODEL_FILE} --embedding --pooling cls --host 127.0.0.1 --port 18090 -c 8192 -ub 8192 -b 8192
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

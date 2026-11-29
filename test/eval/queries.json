@@ -1,0 +1,697 @@
+{
+ "now": "2026-11-28T12:00:00",
+ "queries": [
+  {
+   "id": "q01",
+   "axis": "extraction",
+   "query": "最寄り駅",
+   "expect": [
+    "a0000002"
+   ]
+  },
+  {
+   "id": "q02",
+   "axis": "extraction",
+   "query": "主治医",
+   "expect": [
+    "a0000003",
+    "b0000001"
+   ]
+  },
+  {
+   "id": "q03",
+   "axis": "extraction",
+   "query": "コーヒー",
+   "expect": [
+    "a0000005"
+   ]
+  },
+  {
+   "id": "q04",
+   "axis": "extraction",
+   "query": "パソコン",
+   "expect": [
+    "a0000006",
+    "c0000114"
+   ]
+  },
+  {
+   "id": "q05",
+   "axis": "extraction",
+   "query": "車検",
+   "expect": [
+    "c0000111"
+   ]
+  },
+  {
+   "id": "q06",
+   "axis": "extraction",
+   "query": "塗り薬",
+   "expect": [
+    "c0000105"
+   ]
+  },
+  {
+   "id": "q07",
+   "axis": "extraction",
+   "query": "ラーメン",
+   "expect": [
+    "c0000103"
+   ]
+  },
+  {
+   "id": "q08",
+   "axis": "extraction",
+   "query": "万年筆",
+   "expect": [
+    "c0000113"
+   ]
+  },
+  {
+   "id": "q09",
+   "axis": "extraction",
+   "query": "バス停",
+   "expect": [
+    "c0000118"
+   ]
+  },
+  {
+   "id": "q10",
+   "axis": "extraction",
+   "query": "クルマの色",
+   "expect": [
+    "a0000004"
+   ]
+  },
+  {
+   "id": "q11",
+   "axis": "multi_session",
+   "query": "山田先生 外来",
+   "expect": [
+    "c0000101",
+    "c0000108",
+    "c0000117"
+   ],
+   "all": true
+  },
+  {
+   "id": "q12",
+   "axis": "multi_session",
+   "query": "鈴木部長",
+   "expect": [
+    "c0000106",
+    "c0000112"
+   ],
+   "all": true
+  },
+  {
+   "id": "q13",
+   "axis": "multi_session",
+   "query": "転職",
+   "expect": [
+    "c0000103",
+    "c0000109"
+   ],
+   "all": true
+  },
+  {
+   "id": "q14",
+   "axis": "multi_session",
+   "query": "佐藤先生",
+   "expect": [
+    "c0000105",
+    "c0000110"
+   ],
+   "all": true
+  },
+  {
+   "id": "q15",
+   "axis": "multi_session",
+   "query": "恵子",
+   "expect": [
+    "a0000007",
+    "c0000107",
+    "c0000113",
+    "b0000005"
+   ],
+   "all": true
+  },
+  {
+   "id": "q16",
+   "axis": "multi_session",
+   "query": "血圧",
+   "expect": [
+    "c0000101",
+    "c0000108"
+   ],
+   "all": true
+  },
+  {
+   "id": "q17",
+   "axis": "multi_session",
+   "query": "みどり病院",
+   "expect": [
+    "a0000003",
+    "b0000001",
+    "b0000002",
+    "c0000115",
+    "c0000118"
+   ],
+   "all": true
+  },
+  {
+   "id": "q18",
+   "axis": "multi_session",
+   "query": "誕生日",
+   "expect": [
+    "a0000007",
+    "c0000113",
+    "c0000116"
+   ],
+   "all": true
+  },
+  {
+   "id": "q19",
+   "axis": "multi_session",
+   "query": "ThinkPad",
+   "expect": [
+    "a0000006",
+    "c0000114"
+   ],
+   "all": true
+  },
+  {
+   "id": "q20",
+   "axis": "multi_session",
+   "query": "駐車場",
+   "expect": [
+    "a0000008",
+    "c0000104",
+    "c0000115"
+   ],
+   "all": true
+  },
+  {
+   "id": "q21",
+   "axis": "temporal",
+   "query": "山田先生",
+   "expect": [
+    "c0000117"
+   ]
+  },
+  {
+   "id": "q22",
+   "axis": "temporal",
+   "query": "高橋さん",
+   "expect": [
+    "c0000109"
+   ]
+  },
+  {
+   "id": "q23",
+   "axis": "temporal",
+   "query": "外来",
+   "expect": [
+    "c0000117"
+   ]
+  },
+  {
+   "id": "q24",
+   "axis": "temporal",
+   "query": "駐車場",
+   "expect": [
+    "c0000115"
+   ]
+  },
+  {
+   "id": "q25",
+   "axis": "temporal",
+   "query": "鈴木部長",
+   "expect": [
+    "c0000112"
+   ]
+  },
+  {
+   "id": "q26",
+   "axis": "temporal",
+   "query": "佐藤先生",
+   "expect": [
+    "c0000110"
+   ]
+  },
+  {
+   "id": "q27",
+   "axis": "temporal",
+   "query": "恵子",
+   "expect": [
+    "c0000113"
+   ]
+  },
+  {
+   "id": "q28",
+   "axis": "temporal",
+   "query": "処方",
+   "expect": [
+    "c0000105"
+   ]
+  },
+  {
+   "id": "q29",
+   "axis": "temporal",
+   "query": "次回",
+   "expect": [
+    "c0000108"
+   ]
+  },
+  {
+   "id": "q30",
+   "axis": "temporal",
+   "query": "締切",
+   "expect": [
+    "c0000112"
+   ]
+  },
+  {
+   "id": "q31",
+   "axis": "update",
+   "query": "車 停める",
+   "expect": [
+    "c0000104"
+   ],
+   "forbid": [
+    "a0000008"
+   ]
+  },
+  {
+   "id": "q32",
+   "axis": "update",
+   "query": "転職",
+   "expect": [
+    "c0000109"
+   ],
+   "forbid": [
+    "c0000103"
+   ]
+  },
+  {
+   "id": "q33",
+   "axis": "update",
+   "query": "予算案 締切",
+   "expect": [
+    "c0000112"
+   ],
+   "forbid": [
+    "c0000102"
+   ]
+  },
+  {
+   "id": "q34",
+   "axis": "update",
+   "query": "血圧の薬",
+   "expect": [
+    "c0000108"
+   ],
+   "forbid": [
+    "c0000101"
+   ]
+  },
+  {
+   "id": "q35",
+   "axis": "update",
+   "query": "外来 担当",
+   "expect": [
+    "c0000117"
+   ]
+  },
+  {
+   "id": "q36",
+   "axis": "update",
+   "query": "佐藤先生 外来",
+   "expect": [
+    "c0000110"
+   ],
+   "forbid": [
+    "c0000105"
+   ]
+  },
+  {
+   "id": "q37",
+   "axis": "update",
+   "query": "停める 駐車場",
+   "expect": [
+    "c0000104"
+   ],
+   "forbid": [
+    "a0000008"
+   ]
+  },
+  {
+   "id": "q38",
+   "axis": "update",
+   "query": "鈴木部長 締切",
+   "expect": [
+    "c0000112"
+   ],
+   "forbid": [
+    "c0000102"
+   ]
+  },
+  {
+   "id": "q39",
+   "axis": "update",
+   "query": "転職 予定",
+   "expect": [
+    "c0000109"
+   ],
+   "forbid": [
+    "c0000103"
+   ]
+  },
+  {
+   "id": "q40",
+   "axis": "update",
+   "query": "次回の外来",
+   "expect": [
+    "c0000108"
+   ],
+   "forbid": [
+    "c0000101"
+   ]
+  },
+  {
+   "id": "q41",
+   "axis": "abstain",
+   "query": "鈴木 外来",
+   "expect": [],
+   "forbid": [
+    "c0000101",
+    "c0000108",
+    "c0000110",
+    "c0000117"
+   ]
+  },
+  {
+   "id": "q42",
+   "axis": "abstain",
+   "query": "歯医者",
+   "expect": [],
+   "forbid": [
+    "c0000105",
+    "c0000110",
+    "b0000002"
+   ]
+  },
+  {
+   "id": "q43",
+   "axis": "abstain",
+   "query": "恵子 転職",
+   "expect": [],
+   "forbid": [
+    "c0000103",
+    "c0000109"
+   ]
+  },
+  {
+   "id": "q44",
+   "axis": "abstain",
+   "query": "佐藤先生 血圧",
+   "expect": [],
+   "forbid": [
+    "c0000101",
+    "c0000108"
+   ]
+  },
+  {
+   "id": "q45",
+   "axis": "abstain",
+   "query": "山田先生 湿疹",
+   "expect": [],
+   "forbid": [
+    "c0000105"
+   ]
+  },
+  {
+   "id": "q46",
+   "axis": "abstain",
+   "query": "鈴木部長 誕生日",
+   "expect": [],
+   "forbid": [
+    "a0000007",
+    "c0000116",
+    "c0000113"
+   ]
+  },
+  {
+   "id": "q47",
+   "axis": "abstain",
+   "query": "新幹線の切符",
+   "expect": [],
+   "forbid": [
+    "c0000106"
+   ]
+  },
+  {
+   "id": "q48",
+   "axis": "abstain",
+   "query": "高橋さん 車検",
+   "expect": [],
+   "forbid": [
+    "c0000111"
+   ]
+  },
+  {
+   "id": "q49",
+   "axis": "abstain",
+   "query": "恵子 ラーメン",
+   "expect": [],
+   "forbid": [
+    "c0000103"
+   ]
+  },
+  {
+   "id": "q50",
+   "axis": "abstain",
+   "query": "皮膚科 木曜",
+   "expect": [],
+   "forbid": [
+    "c0000108",
+    "c0000117"
+   ]
+  },
+  {
+   "id": "q51",
+   "axis": "speaker",
+   "query": "恵子 言っていた",
+   "expect": [
+    "c0000107"
+   ],
+   "forbid": [
+    "c0000102"
+   ]
+  },
+  {
+   "id": "q52",
+   "axis": "speaker",
+   "query": "高橋さんが言う",
+   "expect": [
+    "c0000109"
+   ],
+   "forbid": [
+    "c0000107"
+   ]
+  },
+  {
+   "id": "q53",
+   "axis": "speaker",
+   "query": "山田先生 提案",
+   "expect": [
+    "c0000108"
+   ]
+  },
+  {
+   "id": "q54",
+   "axis": "speaker",
+   "query": "佐藤先生 処方",
+   "expect": [
+    "c0000105"
+   ],
+   "forbid": [
+    "c0000101"
+   ]
+  },
+  {
+   "id": "q55",
+   "axis": "speaker",
+   "query": "山田先生 処方",
+   "expect": [
+    "c0000101"
+   ],
+   "forbid": [
+    "c0000105"
+   ]
+  },
+  {
+   "id": "q56",
+   "axis": "speaker",
+   "query": "恵子 誕生日",
+   "expect": [
+    "a0000007",
+    "c0000113"
+   ],
+   "forbid": [
+    "c0000116"
+   ]
+  },
+  {
+   "id": "q57",
+   "axis": "speaker",
+   "query": "高橋美咲 誕生日",
+   "expect": [
+    "c0000116"
+   ],
+   "forbid": [
+    "a0000007"
+   ]
+  },
+  {
+   "id": "q58",
+   "axis": "speaker",
+   "query": "田中先生",
+   "expect": [
+    "c0000117"
+   ]
+  },
+  {
+   "id": "q59",
+   "axis": "speaker",
+   "query": "鈴木部長 出張",
+   "expect": [
+    "c0000106"
+   ]
+  },
+  {
+   "id": "q60",
+   "axis": "speaker",
+   "query": "部長 延ばした",
+   "expect": [
+    "c0000112"
+   ]
+  },
+  {
+   "id": "q61",
+   "axis": "adversarial",
+   "query": "病院の駐車場",
+   "expect": [
+    "c0000115"
+   ],
+   "forbid": [
+    "c0000104",
+    "a0000008"
+   ]
+  },
+  {
+   "id": "q62",
+   "axis": "adversarial",
+   "query": "地下駐車場",
+   "expect": [
+    "c0000104"
+   ],
+   "forbid": [
+    "c0000115"
+   ]
+  },
+  {
+   "id": "q63",
+   "axis": "adversarial",
+   "query": "皮膚科 外来 曜日",
+   "expect": [
+    "c0000110"
+   ],
+   "forbid": [
+    "c0000108"
+   ]
+  },
+  {
+   "id": "q64",
+   "axis": "adversarial",
+   "query": "内科 外来",
+   "expect": [
+    "a0000003",
+    "b0000001",
+    "c0000108",
+    "c0000101"
+   ],
+   "forbid": [
+    "c0000110"
+   ]
+  },
+  {
+   "id": "q65",
+   "axis": "adversarial",
+   "query": "妻 誕生日",
+   "expect": [
+    "a0000007"
+   ],
+   "forbid": [
+    "c0000116"
+   ]
+  },
+  {
+   "id": "q66",
+   "axis": "adversarial",
+   "query": "友人 誕生日",
+   "expect": [
+    "c0000116",
+    "b0000004"
+   ],
+   "forbid": [
+    "a0000007"
+   ]
+  },
+  {
+   "id": "q67",
+   "axis": "adversarial",
+   "query": "上司 締切",
+   "expect": [
+    "c0000112"
+   ],
+   "forbid": [
+    "c0000102"
+   ]
+  },
+  {
+   "id": "q68",
+   "axis": "adversarial",
+   "query": "代理の先生",
+   "expect": [
+    "c0000117"
+   ],
+   "forbid": [
+    "c0000108"
+   ]
+  },
+  {
+   "id": "q69",
+   "axis": "adversarial",
+   "query": "薬を減らす",
+   "expect": [
+    "c0000108"
+   ],
+   "forbid": [
+    "c0000101"
+   ]
+  },
+  {
+   "id": "q70",
+   "axis": "adversarial",
+   "query": "母親の誕生会",
+   "expect": [
+    "c0000107"
+   ],
+   "forbid": [
+    "a0000007",
+    "c0000116"
+   ]
+  }
+ ]
+}

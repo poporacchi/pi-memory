@@ -1,0 +1,10 @@
+# 毎日 03:30 に前日分を蒸留する。止まっていた間の分は次の起動時に1回だけ実行する（Persistent）。
+[Unit]
+Description=pi-memory 夜間蒸留のタイマー
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,13 @@
+# 秘密情報
+.env
+.env.local
+.env.*.local
+# 依存
+node_modules/
+# 記憶ストアの派生物・作業ファイル（ストア自体はリポジトリに入れない）
+.pi-memory/
+index.sqlite
+index.sqlite-*
+.lock
+*.pi-tmp-*
+*.log

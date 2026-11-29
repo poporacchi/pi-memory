@@ -1,0 +1,20 @@
+# Pi 接続ブリッジ（スマホ → tailscale serve → 127.0.0.1:8787 → pi --mode rpc）。
+# PI_MEMORY_DIR は ~/.config/pi-memory/env、共有トークンなどは ~/.config/pi-memory/bridge.env に書く。
+# ログアウト中も動かすには loginctl enable-linger が必要（夜間蒸留と同じ条件）。
+[Unit]
+Description=pi-memory 接続ブリッジ（スマホから pi --mode rpc を使う）
+After=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/pi-memory/env
+EnvironmentFile=%h/.config/pi-memory/bridge.env
+Environment=PATH=%h/.local/share/pi-node/current/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/.local/share/pi-node/current/bin/node --no-warnings %h/pi-memory/bridge/server.ts
+Restart=on-failure
+RestartSec=5
+# 停止時は各セッションの pi に順序立てた終了を求める（compaction 前フラッシュなどの後始末の時間）
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target
